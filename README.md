@@ -31,6 +31,7 @@ Die Webanwendung ermöglicht unter anderem:
 ## Projektträger
 
 Entwicklungsgesellschaft indeland GmbH
+
 Das Projekt inReNa 2030 II wird im Rahmen des Förderprogramms KoMoNa durch das Bundesministerium für Umwelt, Klimaschutz, Naturschutz und nukleare Sicherheit (BMUKN) gefördert.
 
 ## Weitere Informationen
