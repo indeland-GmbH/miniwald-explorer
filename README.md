@@ -36,3 +36,46 @@ Das Projekt inReNa 2030 II wird im Rahmen des Förderprogramms KoMoNa durch das 
 
 ## Weitere Informationen
 https://indeland.de/projekt/miniwald-explorer
+
+## Systemanforderungen
+
+- Installierte Shopware-Instanz der Version 6.7 mit aktivem Storefront-Verkaufskanal.
+- PHP ab Version 8.3 gemäß den Systemanforderungen der eingesetzten Shopware-Version.
+- Git und Lesezugriff auf dieses Repository.
+- Node.js und npm in der Build-Umgebung für die Shopware-Administration und die Storefront.
+- Für E-Mail-Benachrichtigungen ein funktionierender Mailversand in Shopware.
+
+## Installation
+
+1. Das Repository aus dem Shopware-Hauptverzeichnis in den Plugin-Ordner klonen.
+
+   ```sh
+   git clone https://github.com/indeland-GmbH/miniwald-explorer.git custom/plugins/MiniwaldExplorer
+   ```
+
+2. Das Plugin registrieren, installieren und aktivieren.
+
+   ```sh
+   bin/console plugin:refresh
+   bin/console plugin:install --activate MiniwaldExplorer
+   ```
+
+3. Die Administration und die Storefront bauen und den Shopware-Cache leeren.
+
+   ```sh
+   bin/build-administration.sh
+   bin/build-storefront.sh
+   bin/console cache:clear
+   ```
+
+4. Die öffentliche Sammlung im Browser unter dem Pfad `/collection` der Storefront aufrufen.
+
+## Optionale Konfiguration
+
+- **E-Mail-Benachrichtigungen.** In der Pluginkonfiguration unter **Admin-E-Mail für neue Beobachtungen** die Empfängeradresse eintragen. Ein leeres Feld deaktiviert die Benachrichtigungen.
+- **Eigene Artdaten.** Falls eigene Artdaten verwendet werden sollen, die Datei `src/Resources/data/species-data.csv` vor der ersten Plugininstallation im Pluginverzeichnis hinterlegen.
+- **Kartenansicht.** Für die optionale Karte `maplibre-gl.js` und `maplibre-gl.css` aus MapLibre GL JS 5.23.0 im Plugin unter `src/Resources/public/assets/map/` ablegen. Anschließend im Shopware-Hauptverzeichnis `bin/console assets:install` ausführen und in der Pluginkonfiguration die URL zum MapLibre-Kartenstil eintragen. Die Lizenz- und Attributionshinweise von MapLibre beachten.
+
+## Lizenz
+
+Der Anwendungscode steht unter der MIT-Lizenz. Die Lizenzbedingungen stehen in der Datei `LICENSE`.
